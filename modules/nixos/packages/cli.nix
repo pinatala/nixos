@@ -10,6 +10,7 @@
       pkgs.smassh
       pkgs.wl-clipboard
       pkgs.sbctl
+      pkgs.git
     ];
   };
 }

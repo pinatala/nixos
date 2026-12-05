@@ -1,6 +1,24 @@
 {
   flake.nixosModules.flatpak = { pkgs, ... }: {
     services.flatpak.enable = true;
+
+    xdg.portal = {
+      enable = true;
+
+      extraPortals = with pkgs; [
+        kdePackages.xdg-desktop-portal-kde
+        xdg-desktop-portal-gtk
+      ];
+
+      config = {
+        common.default = "kde";
+
+        kde = {
+          default = "kde";
+        };
+      };
+    };
+
     systemd.services.flatpak-repo = {
       wantedBy = [ "multi-user.target" ];
       path = [ pkgs.flatpak ];
